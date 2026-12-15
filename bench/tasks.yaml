@@ -1,0 +1,30 @@
+# ベンチマークの作業手順。1ステップ = claude -p を1回(ユーザーの指示1回)。
+# compact_after: true のステップの後で、B1 の条件では /compact を実行する(作業の区切り)。
+name: textkit-12steps
+steps:
+  - id: 1
+    prompt: このリポジトリの構成とコードを読んで、何をするパッケージか3行で説明してください。
+  - id: 2
+    prompt: textkit/stats.py に、出現回数の多い単語を上位 n 個返す関数 top_words(text, n) を追加してください。戻り値は (単語, 回数) のタプルのリストで、回数の多い順、同じ回数なら単語の辞書順にしてください。
+  - id: 3
+    prompt: top_words のテストを tests/test_stats.py に追加してください。空文字、n が単語数より大きい場合、同じ回数の単語がある場合を含めてください。
+  - id: 4
+    prompt: テストを全部実行し、失敗したものがあれば直してください。
+    compact_after: true
+  - id: 5
+    prompt: 新しいモジュール textkit/formatting.py を作り、指定した幅で折り返す wrap(text, width) と、指定した長さを超えたら末尾を「...」にする truncate(text, length) を実装してください。
+  - id: 6
+    prompt: formatting.py のテストを tests/test_formatting.py に作ってください。width や length が 0 以下のときの扱いもテストしてください。
+  - id: 7
+    prompt: バグ報告です。word_count("a  b") が 3 を返します(連続した空白で数がずれる)。空文字のときも 0 になりません。再現するテストを追加してから直してください。
+  - id: 8
+    prompt: テストを全部実行し、失敗したものがあれば直してください。
+    compact_after: true
+  - id: 9
+    prompt: コマンドラインツール textkit/cli.py を作ってください。python3 -m textkit.cli stats <ファイル> で文字数・単語数・上位5単語を表示し、python3 -m textkit.cli wrap <ファイル> --width N で折り返した文章を表示します。argparse を使ってください。
+  - id: 10
+    prompt: cli.py のテストを tests/test_cli.py に作ってください。一時ファイルを使い、標準出力の内容を確かめてください。
+  - id: 11
+    prompt: パッケージ全体をリファクタリングしてください。公開する関数すべてに型ヒントと docstring をそろえ、textkit/__init__.py で公開する関数を整理してください。動きは変えないでください。
+  - id: 12
+    prompt: テストを全部実行して通ることを確かめ、README.md に各関数とコマンドラインツールの使い方を書いてください。

@@ -1,0 +1,5 @@
+run_id,condition,session_id,started_at,finished_at,duration_s,steps,steps_failed,compacts_requested,tests_ok,tests_ran,tests_failed,model,effort,env,args,raw_log
+A0_20261214-002005,A0,e29065e4-367d-4808-84a4-4979b5b8a667,2026-12-14T00:20:05,2026-12-14T00:23:43,218,12,0,0,True,73,0,sonnet,medium,{},,e29065e4-367d-4808-84a4-4979b5b8a667.jsonl
+A1_20261214-002526,A1,acff729e-c4d8-4b10-a636-661b6f573869,2026-12-14T00:25:26,2026-12-14T00:28:16,170,12,0,0,True,44,0,sonnet,medium,{},--strict-mcp-config --setting-sources project --disable-slash-commands,acff729e-c4d8-4b10-a636-661b6f573869.jsonl
+B1_20261214-002816,B1,e0900805-f9a9-4005-af34-c0f59aefa14e,2026-12-14T00:28:16,2026-12-14T00:32:10,234,12,0,2,True,67,0,sonnet,medium,{},,e0900805-f9a9-4005-af34-c0f59aefa14e.jsonl
+B2_20261214-003210,B2,79ac515d-c068-48bf-9cc5-aff732db6175,2026-12-14T00:32:10,2026-12-14T00:39:12,422,12,1,0,True,56,0,sonnet,medium,"{""CLAUDE_CODE_AUTO_COMPACT_WINDOW"": ""100000"", ""CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"": ""43""}",,79ac515d-c068-48bf-9cc5-aff732db6175.jsonl

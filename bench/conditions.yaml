@@ -1,0 +1,28 @@
+# 実験の条件。defaults を土台に、各条件で上書きする。
+# A0 は「今の設定のまま」の基準。B0(圧縮しない)は A0 と同じ条件として扱い、A0 の結果を使う。
+defaults:
+  model: sonnet            # 全条件で --model を明示する
+  effort: medium           # 思考の設定をそろえるため、全条件で --effort を明示する
+  max_turns: 40            # 1ステップあたりの上限(暴走の防止)
+  permission_mode: acceptEdits
+  allowed_tools: ["Read", "Write", "Edit", "Glob", "Grep", "Bash(python3 *)", "Bash(ls *)"]
+  claude_md: claude_md/standard.md
+  env: {}
+  args: []
+  compact_at_breaks: false
+
+conditions:
+  A0:
+    description: 標準の設定(B0 = 圧縮しない、を兼ねる)
+  A1:
+    description: 固定部分を減らす(MCP なし・ユーザー設定なし・スキルなし・短い CLAUDE.md)
+    claude_md: claude_md/short.md
+    args: ["--strict-mcp-config", "--setting-sources", "project", "--disable-slash-commands"]
+  B1:
+    description: 作業の区切り(tasks.yaml の compact_after)で /compact を実行する
+    compact_at_breaks: true
+  B2:
+    description: 自動圧縮を早めに発動させる(しきい値 = A0 の最大コンテキストの約半分)
+    env:
+      CLAUDE_CODE_AUTO_COMPACT_WINDOW: "100000"
+      CLAUDE_AUTOCOMPACT_PCT_OVERRIDE: "43"    # A0 の最大コンテキスト 85,711 の約半分 = 約4.3万トークンで発動
